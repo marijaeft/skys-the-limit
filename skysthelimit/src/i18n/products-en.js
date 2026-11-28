@@ -94,7 +94,8 @@ const skys2027Content = [
   "2027 and 2028 calendar",
   "Long-term goal setting",
   "Passwords",
-  ...skysUndatedContent.slice(2),
+  ...skysUndatedContent.slice(2, -1),
+  "73 adorable stickers at the back",
 ];
 
 const skys2027Characteristics = [
