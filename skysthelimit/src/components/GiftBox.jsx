@@ -54,7 +54,7 @@ export default function GiftBox() {
 
         {/* tier ladder */}
         <Reveal className="mt-10">
-          <ol className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3 max-w-3xl mx-auto">
+          <ol className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 max-w-2xl mx-auto">
             {BUNDLE_TIERS.map((tier, i) => {
               const reached = pricing.count >= tier.min;
               const current = pricing.pct === tier.pct && reached;

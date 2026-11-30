@@ -6,7 +6,6 @@ export const BUNDLE_TIERS = [
   { min: 3, pct: 15 },
   { min: 5, pct: 25 },
   { min: 6, pct: 30 },
-  { min: 9, pct: 40 },
 ];
 
 const plannerIds = new Set(planners.map((p) => p.id));
