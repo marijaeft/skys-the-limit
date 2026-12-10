@@ -1,11 +1,11 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/cart", "destination": "/index.html" },
-    { "source": "/order", "destination": "/index.html" },
-    { "source": "/confirmation", "destination": "/index.html" },
-    { "source": "/en/cart", "destination": "/index.html" },
-    { "source": "/en/order", "destination": "/index.html" },
-    { "source": "/en/confirmation", "destination": "/index.html" }
+    { "source": "/cart", "destination": "/" },
+    { "source": "/order", "destination": "/" },
+    { "source": "/confirmation", "destination": "/" },
+    { "source": "/en/cart", "destination": "/" },
+    { "source": "/en/order", "destination": "/" },
+    { "source": "/en/confirmation", "destination": "/" }
   ]
 }
