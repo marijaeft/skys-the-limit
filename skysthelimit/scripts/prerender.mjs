@@ -18,11 +18,12 @@ await build({
   configFile: join(root, "vite.config.js"),
   build: { ssr: join(root, "src/seo/pages.js"), outDir: tmp, emptyOutDir: true, copyPublicDir: false },
 });
-const { pageSeo, publicPaths, BRAND } = await import(pathToFileURL(join(tmp, "pages.js")).href);
+const { pageSeo, publicPaths, BRAND, heroImage } = await import(pathToFileURL(join(tmp, "pages.js")).href);
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const withLang = (path, lang) => (lang === "mk" ? path : path === "/" ? "/en" : `/en${path}`);
 
+const hero = heroImage();
 const template = await readFile(join(dist, "index.html"), "utf8");
 
 // remove the default SEO tags from the template; each page gets its own
@@ -51,6 +52,9 @@ function headFor(page) {
     page.jsonLd.length
       ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": page.jsonLd }).replace(/</g, "\\u003c")}</script>`
       : "",
+    page.path === "/" && hero
+      ? `<link rel="preload" as="image" href="${esc(hero.src)}"${hero.srcSet ? ` imagesrcset="${esc(hero.srcSet)}" imagesizes="(max-width: 639px) 290px, 370px"` : ""} fetchpriority="high" />`
+      : "",
   ].filter(Boolean);
   return "    " + tags.join("\n    ") + "\n";
 }
@@ -71,7 +75,7 @@ function bodyFor(page) {
     ? [["/en", "Home"], ["/en/products", "Planners"], ["/en/cards", "Greeting cards"], ["/en/sale", "Sale"], ["/en/gifts", "Combo"], ["/en/about-us", "About us"], ["/en/contact", "Contact"], ["/en/delivery", "Delivery"]]
     : [["/", "Почетна"], ["/products", "Планери"], ["/cards", "Честитки"], ["/sale", "Попусти"], ["/gifts", "Комбо"], ["/about-us", "За нас"], ["/contact", "Контакт"], ["/delivery", "Испорака"]];
   // Shown only until the app loads (or to crawlers without JavaScript).
-  return `<div style="max-width:760px;margin:0 auto;padding:120px 20px 60px;font-family:Manrope,system-ui,sans-serif;color:#1c1917;line-height:1.6">` +
+  return `<div class="seo-static" style="max-width:760px;margin:0 auto;padding:120px 20px 60px;font-family:Manrope,system-ui,sans-serif;color:#1c1917;line-height:1.6">` +
     `<nav>${nav.map(([h, t]) => `<a href="${h}" style="margin-right:12px">${t}</a>`).join("")}</nav>` +
     `<main>${html}</main></div>`;
 }
@@ -79,7 +83,8 @@ function bodyFor(page) {
 function render(page) {
   return baseHead
     .replace(/<html lang="[^"]*">/, `<html lang="${page.lang}">`)
-    .replace("</head>", headFor(page) + "</head>")
+    // visitors with JavaScript never see the plain text version (crawlers still read it)
+    .replace("</head>", headFor(page) + `    <script>document.documentElement.classList.add("js")</script>\n    <style>.js .seo-static{visibility:hidden}</style>\n</head>`)
     .replace('<div id="root"></div>', `<div id="root">${bodyFor(page)}</div>`);
 }
 

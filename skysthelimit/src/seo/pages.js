@@ -13,8 +13,16 @@ import productsEn from "../i18n/products-en.js";
 import mk from "../i18n/mk.js";
 import en from "../i18n/en.js";
 import { withLang, stripLang } from "../i18n/index.js";
+import { coverSrcSet } from "../data/responsive.js";
 
 export const SITE = "https://www.skysthelimit.mk";
+
+/** The first cover the home carousel shows (same order as MainBanner). */
+export function heroImage() {
+  const list = planners.filter((p) => !p.hideInBanner);
+  const src = list[list.length - 1]?.bannerImg;
+  return src ? { src, srcSet: coverSrcSet(src) } : null;
+}
 export const BRAND = "Sky’s The Limit";
 const DICTS = { mk, en };
 const MAX_COMBO = BUNDLE_TIERS[BUNDLE_TIERS.length - 1].pct;

@@ -3,6 +3,7 @@ import allPlanners from "../data/planners-data";
 
 const planners = allPlanners.filter((p) => !p.hideInBanner);
 import { useNavigate, useLang } from "../i18n/routing.jsx";
+import { coverSrcSet } from "../data/responsive.js";
 
 export default function MainBanner() {
   const navigate = useNavigate();
@@ -68,7 +69,11 @@ export default function MainBanner() {
             <img
               key={planner.id}
               src={planner.bannerImg}
-              fetchPriority="high"
+              srcSet={coverSrcSet(planner.bannerImg)}
+              sizes={isMobile ? "290px" : "370px"}
+              // only the first cover is urgent; the rest load after it
+              fetchPriority={i === 0 ? "high" : "low"}
+              decoding="async"
               alt={loc(planner).title}
               width={isCenter ? 260 : 220}
               onClick={() => navigate(`/product/${planner.id}`)}

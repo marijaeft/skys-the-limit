@@ -2,6 +2,7 @@ import { useNavigate, useLang } from "../i18n/routing.jsx";
 import { FiShoppingBag } from "react-icons/fi";
 import { addToCart } from "../data/Cart.js";
 import Reveal from "./Reveal.jsx";
+import { coverSrcSet } from "../data/responsive.js";
 
 const toNumber = (price) => parseInt(String(price).replace(/\D/g, ""), 10) || 0;
 
@@ -25,6 +26,7 @@ export default function ProductCard({ product: rawProduct, to, image, imageBg, b
   const percent = discountPercent(product);
   const soldOut = !!product.soldOut;
   const onSale = percent > 0 && !soldOut;
+  const src = image || product.bannerImg || product.cardImage || product.images?.[0];
 
   const handleAdd = (e) => {
     e.stopPropagation();
@@ -43,7 +45,9 @@ export default function ProductCard({ product: rawProduct, to, image, imageBg, b
     >
       <div className={`relative aspect-square overflow-hidden ${imageBg || (dark ? "bg-white/5" : "bg-stone-50")}`}>
         <img
-          src={image || product.bannerImg || product.cardImage || product.images?.[0]}
+          src={src}
+          srcSet={coverSrcSet(src)}
+          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 340px"
           alt={product.title}
           loading="lazy"
           className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${imageBg ? "drop-shadow-[0_14px_18px_rgba(60,45,30,0.28)]" : ""} ${soldOut ? "grayscale-[60%] opacity-70" : ""}`}
