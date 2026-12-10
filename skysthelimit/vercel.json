@@ -1,11 +1,11 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/en", "destination": "/en.html" },
-    { "source": "/:page(products|cards|sale|gifts|about-us|contact|delivery|cart|order|confirmation)", "destination": "/index.html" },
-    { "source": "/en/:page(products|cards|sale|gifts|about-us|contact|delivery|cart|order|confirmation)", "destination": "/index.html" },
-    { "source": "/:type(product|card)/:id", "destination": "/index.html" },
-    { "source": "/en/:type(product|card)/:id", "destination": "/index.html" }
+    { "source": "/cart", "destination": "/index.html" },
+    { "source": "/order", "destination": "/index.html" },
+    { "source": "/confirmation", "destination": "/index.html" },
+    { "source": "/en/cart", "destination": "/index.html" },
+    { "source": "/en/order", "destination": "/index.html" },
+    { "source": "/en/confirmation", "destination": "/index.html" }
   ]
 }
