@@ -29,6 +29,15 @@ const en = {
 
   badge: { new2027: "New 2027", new: "New" },
 
+  holiday: {
+    eyebrow: "New Year · Combo packages",
+    orderBy: "Order by {{date}} to get it before New Year",
+    cardsEyebrow: "Holiday cards",
+    cardsTitle: "A winter tale in an envelope",
+    cardsText: "New holiday greeting cards – the perfect touch for any gift.",
+    allCards: "All greeting cards",
+  },
+
   hero: {
     eyebrow: "Combo packages",
     title: "Get more, pay less.",

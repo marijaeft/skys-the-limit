@@ -7,6 +7,7 @@ import NavBar from './components/NavBar.jsx';
 import MostPopular from './components/MostPopular.jsx';
 import NewCollection from './components/NewCollection.jsx';
 import GiftIdeas from './components/GiftIdeas.jsx';
+import HolidayCards from './components/HolidayCards.jsx';
 import Footer from './components/Footer.jsx';
 import Cart from './components/Cart.jsx';
 import OrderForm from './components/OrderForm.jsx';
@@ -50,6 +51,7 @@ const pageRoutes = (
           <NewCollection />
           <div className="bg-[#cdd0d6] flow-root">
             <MostPopular />
+            <HolidayCards />
             <GiftIdeas />
           </div>
         </>

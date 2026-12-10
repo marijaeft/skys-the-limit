@@ -75,4 +75,5 @@ const mixed = cards.flatMap((c, i) =>
 );
 const allCards = [mixed[mixed.length - 1], ...mixed.slice(0, -1), holidayCards[0]];
 
+export { holidayCards };
 export default allCards;
