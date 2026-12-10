@@ -1,4 +1,10 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /cart
+Disallow: /order
+Disallow: /confirmation
+Disallow: /en/cart
+Disallow: /en/order
+Disallow: /en/confirmation
 
-Sitemap: https://skysthelimit.mk/sitemap.xml
+Sitemap: https://www.skysthelimit.mk/sitemap.xml

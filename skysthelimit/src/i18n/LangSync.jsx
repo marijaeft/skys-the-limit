@@ -2,10 +2,33 @@ import { useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LANGS, DEFAULT_LANG, langFromPath, stripLang, withLang } from "./index.js";
+import { pageSeo, SITE } from "../seo/pages.js";
 
 function setMeta(selector, attr, value) {
   const el = document.head.querySelector(selector);
   if (el) el.setAttribute(attr, value);
+}
+
+function setNamedMeta(name, content) {
+  let el = document.head.querySelector(`meta[name="${name}"]`);
+  if (!content) return el?.remove();
+  if (!el) {
+    el = document.createElement("meta");
+    el.name = name;
+    document.head.appendChild(el);
+  }
+  el.content = content;
+}
+
+function setJsonLd(data) {
+  let el = document.head.querySelector('script[type="application/ld+json"]');
+  if (!data.length) return el?.remove();
+  if (!el) {
+    el = document.createElement("script");
+    el.type = "application/ld+json";
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": data });
 }
 
 function setLink(rel, href, hreflang) {
@@ -27,7 +50,7 @@ function setLink(rel, href, hreflang) {
  */
 export default function LangSync() {
   const { pathname } = useLocation();
-  const { i18n, t } = useTranslation();
+  const { i18n } = useTranslation();
   const lang = langFromPath(pathname);
 
   useLayoutEffect(() => {
@@ -35,19 +58,24 @@ export default function LangSync() {
   }, [lang, i18n]);
 
   useEffect(() => {
-    const origin = window.location.origin;
+    // always point search engines at the main www address
+    const origin = SITE;
     const clean = stripLang(pathname);
+    const page = pageSeo(pathname);
     document.documentElement.lang = lang;
-    document.title = t("meta.title");
-    setMeta('meta[name="description"]:not([lang])', "content", t("meta.description"));
-    setMeta('meta[property="og:title"]', "content", t("meta.title"));
-    setMeta('meta[property="og:description"]', "content", t("meta.description"));
+    document.title = page.title;
+    setMeta('meta[name="description"]', "content", page.description);
+    setMeta('meta[property="og:title"]', "content", page.title);
+    setMeta('meta[property="og:description"]', "content", page.description);
+    setMeta('meta[property="og:image"]', "content", page.image);
     setMeta('meta[property="og:locale"]', "content", lang === "en" ? "en_US" : "mk_MK");
     setMeta('meta[property="og:url"]', "content", origin + withLang(clean, lang));
+    setNamedMeta("robots", page.noindex || !page.found ? "noindex, follow" : null);
+    setJsonLd(page.jsonLd);
     setLink("canonical", origin + withLang(clean, lang));
     LANGS.forEach((l) => setLink("alternate", origin + withLang(clean, l), l));
     setLink("alternate", origin + withLang(clean, DEFAULT_LANG), "x-default");
-  }, [lang, pathname, t]);
+  }, [lang, pathname]);
 
   return null;
 }

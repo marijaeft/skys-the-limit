@@ -22,6 +22,7 @@ import Loading from './components/Loading.jsx';
 import Cards from './components/Cards.jsx';
 import CardDetails from './components/CardDetails.jsx';
 import LangSync from './i18n/LangSync.jsx';
+import NotFound from './components/NotFound.jsx';
 
 const AboutUs = lazy(() => import('./components/AboutUs.jsx'));
 const Contact = lazy(() => import('./components/Contact.jsx'));
@@ -69,6 +70,7 @@ const pageRoutes = (
     <Route path="about-us" element={lazyPage(<AboutUs />)} />
     <Route path="contact" element={lazyPage(<Contact />)} />
     <Route path="delivery" element={lazyPage(<Delivery />)} />
+    <Route path="*" element={<NotFound />} />
   </>
 );
 

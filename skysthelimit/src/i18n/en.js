@@ -29,6 +29,12 @@ const en = {
 
   badge: { new2027: "New 2027", new: "New" },
 
+  notFound: {
+    title: "Page not found",
+    text: "This page doesn’t exist or has moved. Take a look at our planners and greeting cards.",
+    home: "Back to home",
+  },
+
   holiday: {
     eyebrow: "New Year · Combo packages",
     orderBy: "Order by {{date}} to get it before New Year",
